@@ -1,0 +1,14 @@
+{
+  "id": "demo-anna",
+  "year": 2026,
+  "name": "Anna",
+  "teacher": "Olena",
+  "intro": {
+    "en": "Anna, I tucked a little English surprise behind each window. When a phrase makes you smile, save it for our next lesson! — Olena",
+    "uk": "Анно, за кожним віконцем я сховала для тебе маленький сюрприз англійською. Якщо якась фраза викличе в тебе усмішку, запам’ятай її до нашого уроку! Твоя Олена"
+  },
+  "final": {
+    "en": "Anna, which phrase would you slip into a note to a friend? I’d love to read it over a cup of tea. Merry Christmas! — Olena",
+    "uk": "Анно, яку фразу ти б вписала в записку подрузі? Я б залюбки прочитала її за чашкою чаю. Веселого Різдва! Твоя Олена"
+  }
+}

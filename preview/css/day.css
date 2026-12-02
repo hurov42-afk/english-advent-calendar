@@ -1,0 +1,201 @@
+.day {
+  box-sizing: border-box;
+  max-inline-size: 68ch;
+  margin-inline: auto;
+  padding: clamp(.75rem, 3vw, 2rem);
+  background: var(--day-bg);
+  color: var(--day-ink);
+  font: 1.0625rem/1.55 var(--day-font-body);
+  overflow-wrap: anywhere;
+}
+.day *, .day *::before { box-sizing: border-box; }
+.day [hidden] { display: none; }
+.day :is(h1,h2,h3) {
+  font-family: var(--day-font-display);
+  line-height: 1.2;
+  margin-block: .65em;
+}
+.day h2 { font-size: 1.2em; }
+.day h3 { font-size: 1.05em; }
+.day header small {
+  display: inline-block;
+  padding-inline: .6em;
+  margin-inline-start: .5em;
+  border-radius: var(--day-radius);
+  background: var(--day-soft);
+}
+.day :is(section,footer) {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1rem;
+}
+.day :is(button, textarea) {
+  max-width: 100%;
+  min-height: 44px;
+  background: var(--day-bg);
+  color: var(--day-ink);
+  font: inherit;
+  border: 1px solid var(--day-line);
+  border-radius: var(--day-radius);
+  padding: .45em .75em;
+}
+.day button { min-width: 44px; margin: .15rem; cursor: pointer; overflow-wrap: anywhere; }
+.day button:disabled { cursor: default; color: var(--day-muted); }
+.day button[aria-pressed=true], .day [role=switch][aria-checked=true] { background: var(--day-accent); color: var(--day-accent-ink); }
+.day :is(button,summary,a,textarea):focus-visible { outline: 3px solid var(--day-accent); outline-offset: 2px; }
+.day summary, .day a { min-height: 44px; padding-block: .5rem; cursor: pointer; }
+.day a { display: inline-block; color: var(--day-accent); }
+.day textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; }
+.day [data-ua] {
+  position: relative;
+  padding-inline-end: calc(44px + .25rem);
+  min-height: 44px;
+}
+.day button[data-action=ua] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--day-muted);
+  font: .75rem var(--day-uk-font);
+}
+.day [data-action=ua] span {
+  padding: .2em .55em;
+  border-radius: 1em;
+  background: var(--day-soft);
+}
+.day [data-action=ua][aria-pressed=true] span {
+  color: var(--day-uk-ink);
+  background: var(--day-uk-bg);
+  box-shadow: inset 0 0 0 1px var(--day-uk-line);
+}
+.uk {
+  margin-block-start: .4rem;
+  padding: .4em .65em;
+  border-inline-start: 3px solid var(--day-uk-line, var(--uk-line));
+  border-radius: var(--radius-sm);
+  background: var(--day-uk-bg, var(--uk-bg));
+  color: var(--day-uk-ink, var(--uk-ink));
+  font: normal .9em/1.5 var(--day-uk-font, var(--font-ui));
+  font-size: clamp(.85rem, .9em, 1rem); /* a translation under a big title stays text-sized */
+  letter-spacing: normal;
+}
+.uk::before {
+  content: 'UA';
+  margin-inline-end: .6em;
+  font-size: .68em;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.uk > p:first-child { display: inline; }
+.day .uk { display: none; }
+.day [data-ua=on] .bi > .uk { display: block; }
+.day [data-item] { margin-block: .6rem; }
+.day :is(aside,details), .day [data-block=compare] > div, .day [data-block=dialogue] > div {
+  padding: .8rem;
+  border-radius: var(--day-radius);
+  background: var(--day-soft);
+}
+.day details + details { margin-top: .5rem; }
+.day [data-block=dialogue] > div { width: fit-content; max-width: 88%; }
+.day [data-block=dialogue] [data-item] > strong { display: block; }
+.day [data-block=dialogue] > div:nth-of-type(even) { margin-inline-start: auto; }
+.day [data-block=compare] { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.day .pairs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+.day .pairs button { display: block; width: 100%; margin: .5rem 0; }
+.day .exercise {
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  background: var(--day-task-bg);
+  border: 1px solid var(--day-task-line);
+  border-radius: var(--radius-md);
+}
+.day .exercise[data-block=reveal] {
+  background: color-mix(in srgb, var(--day-task-bg) 55%, var(--day-bg));
+}
+.day .exercise-label {
+  display: flex;
+  align-items: baseline;
+  gap: .5em;
+  min-height: 44px;
+  padding-inline-end: 44px;
+  color: var(--day-task-ink);
+  font: 600 var(--text-sm)/1.5 var(--font-ui);
+}
+.day :is(.exercise-label, .level-buttons) svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.day .exercise :is(button:not([data-action=ua]), textarea, details) {
+  background: var(--day-task-option);
+  color: var(--day-task-ink);
+  border: 1px solid var(--day-task-line);
+  border-radius: var(--radius-sm);
+}
+.day .exercise button[aria-pressed=true] {
+  border-color: var(--day-task-ink);
+  box-shadow: inset 0 0 0 1px var(--day-task-ink);
+}
+.day .exercise :is(button[data-state=locked], button[data-state=correct], [data-state=correct] > button) {
+  background: var(--day-good-soft);
+  border-color: var(--day-good);
+  color: var(--day-good);
+}
+.day .exercise :is(button[data-state=miss], [data-state=miss] > button) {
+  background: var(--day-soft);
+  border-color: var(--day-muted);
+  border-style: dashed;
+}
+.day .level-buttons {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .5rem;
+}
+.day [data-action=simpler], .day [data-level=simpler] {
+  --level-bg: var(--day-simpler-bg);
+  --level-ink: var(--day-simpler-ink);
+}
+.day [data-action=deeper], .day [data-level=deeper] {
+  --level-bg: var(--day-deeper-bg);
+  --level-ink: var(--day-deeper-ink);
+}
+.day .level-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  margin: 0;
+  background: var(--level-bg);
+  color: var(--level-ink);
+  border: 1px solid currentColor;
+  font: 600 1rem/1.4 var(--font-ui);
+}
+.day .level-buttons small { display: block; font-weight: 400; }
+.day .level-buttons [aria-expanded=true] { box-shadow: inset 0 -3px var(--level-ink); }
+.day [data-level] {
+  margin-top: .6rem;
+  padding: .85rem calc(44px + .6rem) .85rem .85rem;
+  border-inline-start: 3px solid var(--level-ink);
+  border-radius: var(--radius-sm);
+  background: var(--level-bg);
+}
+.day nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.day [data-action=reset], .day [data-action=show] { color: var(--day-accent); text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .day .pairs [data-state=miss] { animation: day-retry .28s ease; }
+  @keyframes day-retry {
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+}

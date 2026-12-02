@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-mode="lite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061117">
+  <meta name="robots" content="noindex">
+  <script>
+  if (location.hash !== '#preview-maksym') location.hash = 'preview-maksym';
+  try { var k = 'advent:2026:' + location.hash.slice(1); if (localStorage.getItem('advent-preview-seed') !== '2') { localStorage.setItem(k, "{\"v\":1,\"lastConfirmedDay\":5,\"lastConfirmedAt\":0,\"introSeen\":false,\"settings\":{\"music\":false,\"sfx\":true,\"uk\":false,\"lite\":null},\"days\":{\"1\":{\"openedAt\":1,\"startedAt\":1,\"completedAt\":1,\"review\":false,\"answers\":{}},\"2\":{\"openedAt\":1,\"startedAt\":1,\"completedAt\":1,\"review\":false,\"answers\":{}},\"3\":{\"openedAt\":1,\"startedAt\":1,\"completedAt\":null,\"review\":false,\"answers\":{}}}}"); localStorage.setItem('advent-preview-seed', '2'); } } catch (e) {}
+</script>
+  <title>English Advent Calendar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='6' width='38' height='28' rx='3' fill='%23c9a77c'/%3E%3Cpath d='m2 8 18 14L38 8' fill='none' stroke='%23a8845a' stroke-width='2'/%3E%3Ccircle cx='20' cy='21' r='5' fill='%23a3212b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/day.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/letter.css">
+  <link rel="modulepreload" href="./js/main.js">
+  <link rel="modulepreload" href="./js/ui/shell.js">
+  <link rel="modulepreload" href="./js/core/access.js">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div style="position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;font:600 11px/1 system-ui,sans-serif;letter-spacing:.06em;padding:7px 12px;border-radius:999px;background:rgba(6,17,23,.82);color:#ecd9a0;border:1px solid rgba(236,217,160,.35);pointer-events:none;white-space:nowrap">PREVIEW · demo date 5 December</div>
+  <noscript><main class="link-note"><p>Please turn on JavaScript to open your Advent Calendar.</p></main></noscript>
+  <div id="page" hidden>
+    <header class="mast">
+      <div class="mast-row">
+        <svg class="post-icon" aria-hidden="true" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M2 11h10M1 16h9m-6 5h5"/><g transform="rotate(-8 29 18)"><rect x="12" y="7" width="32" height="22" rx="1.5"/><path d="m13 8 15 13L43 8M13 28l10-10m20 10L33 18"/></g>
+        </svg>
+        <p class="eyebrow" id="edition"></p>
+        <div class="tools">
+          <button id="sound" data-sound class="round" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="sound-off" d="m17 10 4 4m0-4-4 4"/><path class="sound-on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+          </button>
+          <button id="settings" class="round" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          </button>
+        </div>
+      </div>
+      <h1><i id="student-name"></i>’s Advent Calendar</h1>
+      <p class="status"><span id="arrived"></span><span id="countdown"></span></p>
+      <small id="checking" role="status"></small>
+      <div class="banner" id="banner" hidden><span id="banner-copy"></span> <button id="retry"></button></div>
+    </header>
+    <main>
+      <section class="delivery" aria-label="Today’s letter">
+        <div id="tree"></div>
+        <div class="delivery-note"><p id="delivery-copy"></p><button class="gold-button" id="today" hidden>Open today’s letter</button></div>
+      </section>
+      <section class="cabinet" aria-labelledby="cabinet-heading">
+        <div class="cabinet-inner">
+          <h2 id="cabinet-heading">The letter cabinet</h2>
+          <div id="shelves"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="signature-footer"><p id="closing" hidden></p><p id="storage-note"></p><p class="hand" id="signature"></p></footer>
+    <canvas id="snow" aria-hidden="true"></canvas>
+  </div>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="overlay"></dialog>
+</body>
+</html>

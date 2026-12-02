@@ -1,0 +1,14 @@
+{
+  "id": "maksym",
+  "year": 2026,
+  "name": "Maksym",
+  "teacher": "Maryna",
+  "intro": {
+    "en": "Maksym, I’ve written you 24 short letters, one for every day until Christmas Eve. Each one holds a small piece of real English. Open one a day, take your time, and bring your favourite phrase to our lesson!",
+    "uk": "Максиме, я написала тобі 24 короткі листи — по одному на кожен день до Святвечора. У кожному — маленький шматочок живої англійської. Відкривай по одному на день, не поспішай і принось улюблену фразу на наш урок!"
+  },
+  "final": {
+    "en": "Maksym, you opened all 24 letters. That takes curiosity and patience, and you have both. Which phrase will you keep? Tell me at our next lesson. Merry Christmas!",
+    "uk": "Максиме, ти відкрив усі 24 листи. Для цього потрібні цікавість і терпіння — і в тебе є і те, і те. Яку фразу залишиш собі? Розкажи мені на наступному уроці. Веселого Різдва!"
+  }
+}

@@ -1,0 +1,121 @@
+/* Design tokens: "The winter post office under the tree".
+   One deliberate look (dark, warm): a snowy night above, a lantern-lit wooden letter cabinet below.
+   Every colour in the app comes from here. */
+:root {
+  color-scheme: dark;
+
+  /* night sky (top of the page, behind the tree) */
+  --night-900: #061117;
+  --night-700: #0c2630;
+  --night-500: #16404a;
+  --snow: #f4f7fb;
+  --snow-shade: #c9d6e4;
+  --snow-deep: #8ea8c3;  /* cool shade in snow drifts */
+
+  /* the tree */
+  --fir-900: #0f2a22;
+  --fir-700: #1c4a3a;
+  --fir-500: #2f6b52;
+  --fir-300: #5a9472;   /* sunlit needle tips */
+
+  /* wood (cabinet, shelves) */
+  --wood-900: #170d08;
+  --wood-700: #2b1a12;
+  --wood-500: #4a2e1f;
+  --wood-300: #7a5236;
+
+  /* paper, wax, foil, ink */
+  --kraft: #c9a77c;
+  --kraft-dark: #a8845a;
+  --cream: #f6efe2;
+  --paper-shade: #e8dcc6;
+  --paper-line: #d9c9ab;
+  --wax: #a3212b;
+  --wax-dark: #6f141c;
+  --wax-light: #c9414a;
+  --gold: #c9a24b;
+  --gold-light: #ecd9a0;
+  --ink: #1f2a44;
+  --ink-soft: #4b5573;
+  --lantern: #ffb563;   /* warm light, glows, focus on dark */
+  --teal: #2f8f8a;      /* second ornament colour, small accents */
+
+  /* text on the dark scene */
+  --on-dark: #f3ead9;
+  --on-dark-muted: #b9ab95;
+
+  /* translation layer: must never blend with the English text (sans, sepia, tinted strip) */
+  --uk-ink: #7a4318;
+  --uk-bg: #f3e4c6;
+  --uk-line: #c9a24b;
+
+  /* exercises: a frosty card that clearly stands apart from the letter text */
+  --task-bg: #e2ecef;
+  --task-line: #a9c3cb;
+  --task-ink: #1d5560;
+  --task-option: #fbf8f1;
+
+  /* the two optional levels */
+  --simpler-bg: #e4eedf;
+  --simpler-ink: #2f6b52;
+  --deeper-bg: #f3dfd6;
+  --deeper-ink: #8a2630;
+
+  /* feedback inside letters: kind, never alarming */
+  --good: #2f6b52;
+  --good-soft: #dcebdc;
+  --miss-soft: #efe2cf;
+
+  /* type */
+  --font-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Literata", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* tiny labels only */
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;  /* 17px reading size */
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(1.9rem, 6vw, 3rem);
+
+  /* shape, depth, motion */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+}
+
+/* The day view lives on a cream letter: map its tokens to the paper palette. */
+.day {
+  --day-bg: var(--cream);
+  --day-ink: var(--ink);
+  --day-muted: var(--ink-soft);
+  --day-accent: var(--wax);
+  --day-accent-ink: var(--cream);
+  --day-good: var(--good);
+  --day-good-soft: var(--good-soft);
+  --day-soft: var(--miss-soft);
+  --day-line: var(--paper-line);
+  --day-card: var(--paper-shade);
+  --day-radius: var(--radius-sm);
+  --day-font-display: var(--font-display);
+  --day-font-body: var(--font-body);
+  --day-font-hand: var(--font-hand);
+  --day-uk-ink: var(--uk-ink);
+  --day-uk-bg: var(--uk-bg);
+  --day-uk-line: var(--uk-line);
+  --day-uk-font: var(--font-ui);
+  --day-task-bg: var(--task-bg);
+  --day-task-line: var(--task-line);
+  --day-task-ink: var(--task-ink);
+  --day-task-option: var(--task-option);
+  --day-simpler-bg: var(--simpler-bg);
+  --day-simpler-ink: var(--simpler-ink);
+  --day-deeper-bg: var(--deeper-bg);
+  --day-deeper-ink: var(--deeper-ink);
+}

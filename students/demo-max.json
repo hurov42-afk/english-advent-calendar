@@ -1,0 +1,14 @@
+{
+  "id": "demo-max",
+  "year": 2026,
+  "name": "Max",
+  "teacher": "Olena",
+  "intro": {
+    "en": "Max, imagine we’re chatting on the way home from class. I picked little bits of English you could try out on that walk. — Olena",
+    "uk": "Максе, уяви, що ми балакаємо дорогою додому після уроку. Я дібрала для тебе англійські вислови, які саме пасують до такої розмови. Твоя Олена"
+  },
+  "final": {
+    "en": "Max, next time we meet, tell me a story with your favourite new phrase. I’ll bring a story of my own. Merry Christmas! — Olena",
+    "uk": "Максе, коли побачимося, розкажи мені історію зі своїм улюбленим новим висловом. А я підготую історію для тебе. Веселого Різдва! Твоя Олена"
+  }
+}
